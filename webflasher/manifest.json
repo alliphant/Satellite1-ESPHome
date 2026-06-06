@@ -1,0 +1,14 @@
+{
+  "name": "Hearth Satellite1 — Hey Kate",
+  "version": "hey-kate-v1",
+  "home_assistant_domain": "esphome",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        { "path": "firmware/satellite1-hey-kate.factory.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

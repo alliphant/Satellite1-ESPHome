@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hearth · Satellite1 — "Hey Kate" Flasher</title>
+  <!-- ESP Web Tools: the same Web Serial flasher ESPHome & FutureProofHomes use -->
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #2a1d12 0%, #140d08 55%, #0b0705 100%);
+      color: #f3e9dc; display: flex; align-items: center; justify-content: center; padding: 2rem;
+    }
+    .card {
+      width: 100%; max-width: 560px; background: rgba(28,20,13,0.72);
+      border: 1px solid rgba(212,160,92,0.25); border-radius: 20px; padding: 2.2rem 2.2rem 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5); backdrop-filter: blur(8px);
+    }
+    .ember { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 1.1rem;
+      background: linear-gradient(160deg, #ffb347, #d4773a); box-shadow: 0 0 28px rgba(255,150,60,0.5);
+      display:flex; align-items:center; justify-content:center; font-size: 28px; }
+    h1 { font-size: 1.5rem; margin: 0 0 .35rem; letter-spacing: .2px; }
+    .sub { color: #c8b6a0; margin: 0 0 1.5rem; font-size: .95rem; line-height: 1.5; }
+    .flash-row { display:flex; justify-content:center; margin: 1.4rem 0 1.1rem; }
+    esp-web-install-button { --esp-tools-button-color:#140d08; --esp-tools-button-text-color:#ffd9a0; }
+    ol { color:#d8c8b4; font-size:.9rem; line-height:1.7; padding-left:1.2rem; margin:.4rem 0 0; }
+    .req { margin-top: 1.4rem; padding: .9rem 1rem; border-radius: 12px;
+      background: rgba(212,160,92,0.10); border: 1px solid rgba(212,160,92,0.18); font-size: .85rem; color:#d8c8b4; }
+    .req b { color:#ffd9a0; }
+    a { color:#ffc27a; }
+    .unsupported { display:none; color:#ffb4a0; font-size:.9rem; }
+    code { background: rgba(255,255,255,0.07); padding: .1rem .35rem; border-radius: 5px; font-size:.85em; }
+    .foot { margin-top:1.4rem; font-size:.75rem; color:#8a7a66; text-align:center; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="ember">🔥</div>
+    <h1>Satellite1 · “Hey Kate”</h1>
+    <p class="sub">Flash custom Hearth firmware onto a USB-connected Satellite1.
+      Runs entirely in your browser over USB — nothing is uploaded anywhere.</p>
+
+    <div class="flash-row">
+      <esp-web-install-button manifest="./manifest.json">
+        <span slot="unsupported" class="unsupported" style="display:inline">
+          ⚠️ This browser can’t flash. Use <b>Google Chrome</b> or <b>Edge</b> on desktop
+          (Web Serial isn’t available in Safari or Firefox).
+        </span>
+        <span slot="not-allowed" class="unsupported" style="display:inline">
+          ⚠️ Web Serial needs a secure context — open this page via
+          <code>http://localhost</code> or HTTPS, not a <code>file://</code> path.
+        </span>
+      </esp-web-install-button>
+    </div>
+
+    <ol>
+      <li>Connect the Satellite1 Core board to this Mac with a <b>USB-C data cable</b>.</li>
+      <li>Click <b>Install</b>, then pick the serial port in the Chrome dialog.</li>
+      <li>Choose <b>Install Hearth Satellite1 — Hey Kate</b> and let it erase + flash (~1–2 min).</li>
+      <li>When prompted, you can provision Wi-Fi over serial (Improv), or it’ll use the baked-in credentials.</li>
+    </ol>
+
+    <div class="req">
+      <b>Requirements:</b> desktop Chrome/Edge · USB-C <i>data</i> cable · the Satellite1 plugged directly in.<br>
+      <b>If the port doesn’t appear or flashing stalls:</b> hold the board’s <b>BOOT</b> button, tap <b>RESET</b>,
+      release BOOT to force download mode, then retry and select the port.
+    </div>
+
+    <p class="foot">Hearth · built on <a href="https://esphome.github.io/esp-web-tools/" target="_blank" rel="noopener">ESP Web Tools</a> · firmware from the Satellite1-ESPHome fork</p>
+  </main>
+</body>
+</html>
