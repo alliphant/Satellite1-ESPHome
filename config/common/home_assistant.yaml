@@ -5,7 +5,8 @@ api:
     - script.execute: control_leds
   on_client_disconnected:
     - script.execute: control_leds
-  encryption:   # Uses key set by Home Assistant
+  encryption:
+    key: !secret api_encryption_key
 
 button:
   # Restarts Sat1 Device
