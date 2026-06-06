@@ -1,12 +1,12 @@
 substitutions:
   # hey_kate quantized (uint8, 0-255) probability cutoffs for the three
-  # "Wake word sensitivity" levels. PROVISIONAL defaults below mirror okay_nabu;
-  # TODO post-training: replace with calibrate_detector.py output for the trained
-  # hey_kate model (quantized cutoff = round(float_cutoff * 255); higher = fewer
-  # false accepts). A short name like "Kate" will likely want a HIGHER cutoff.
-  hey_kate_cutoff_slight: '217'
-  hey_kate_cutoff_moderate: '176'
-  hey_kate_cutoff_very: '143'
+  # "Wake word sensitivity" levels. Derived from the trainer's detector
+  # calibration (TTS-only v1, 50k samples / 40k steps): calibrated operating
+  # point cutoff=0.48 @ sliding_window=3 → recall 99.17%, ~0.83 false-accepts/hr
+  # on ambient. uint8 = round(float_cutoff * 255). Higher = fewer false accepts.
+  hey_kate_cutoff_slight: '133'     # 0.52 — most conservative (HA default level)
+  hey_kate_cutoff_moderate: '122'   # 0.48 — calibrated balance
+  hey_kate_cutoff_very: '107'       # 0.42 — most sensitive
 
   # Phases of the Voice Assistant
   # The voice assistant is ready to be triggered by a wake word
@@ -50,7 +50,7 @@ micro_wake_word:
     # so it is the default-enabled model on a fresh flash.
     # NOTE: the device's HA wake-word select still resets to no_wake_word on
     # reflash — re-select "Hey Kate" after flashing.
-    - model: ./models/hey_kate.json
+    - model: common/models/hey_kate.json
       id: hey_kate
     - model: https://fph-firmware-assets.s3.us-east-1.amazonaws.com/wake-word/hey_jarvis.json
       id: hey_jarvis
